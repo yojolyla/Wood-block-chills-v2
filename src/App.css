@@ -243,3 +243,81 @@ body {
   outline-offset: -2px;
   border-radius: 18px;
 }
+
+/* ===== PIPA STORY INTRO RESTORE ===== */
+
+.story-intro-text {
+  position: absolute;
+  z-index: 2;
+  top: 38%;
+  bottom: auto;
+  left: 7%;
+  right: 48%;
+  text-align: left;
+  color: #f6ecdd;
+  font-family: Georgia, "Times New Roman", serif;
+  text-shadow:
+    0 2px 5px rgba(0,0,0,.95),
+    0 0 10px rgba(0,0,0,.6);
+}
+
+.story-intro-title {
+  margin-bottom: 16px;
+  font-size: clamp(15px, 3vw, 22px);
+  letter-spacing: .08em;
+  color: #ead2a7;
+}
+
+.story-intro-line {
+  min-height: 1.45em;
+  margin: 1px 0;
+  font-size: clamp(13px, 2.7vw, 19px);
+  line-height: 1.45;
+  opacity: 0;
+}
+
+.story-intro-line.story-line-visible {
+  animation: pipaInkIn 1.1s ease forwards;
+}
+
+@keyframes pipaInkIn {
+  from {
+    opacity: 0;
+    filter: blur(1.5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+.story-intro-continue {
+  position: absolute;
+  z-index: 3;
+  right: 7%;
+  bottom: 5%;
+  border: 0;
+  background: transparent;
+  color: #f0d3a3;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  letter-spacing: .08em;
+  cursor: pointer;
+  animation: pipaInkIn 1.1s ease both;
+}
+
+/* Story sentence: soft fade only */
+.story-intro-line {
+  opacity: 0;
+  filter: none;
+  transform: none;
+  animation: none;
+  transition: opacity 1.25s ease;
+}
+
+.story-intro-line.story-line-visible {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: none;
+}
