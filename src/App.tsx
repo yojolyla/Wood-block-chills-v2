@@ -4,10 +4,11 @@ import pipaStory01 from "./assets/pipastory_01.png";
 import pipaBgm from "./assets/Pipa_bgm.m4a";
 import StoryLibrary from "./components/StoryLibrary";
 import StoryIntro from "./components/StoryIntro";
+import GameScreen from "./components/game/GameScreen";
 import "./App.css";
 
 type StoryId = "pipa" | "samurai" | "dream";
-type Screen = "opening" | "library" | "story";
+type Screen = "opening" | "library" | "story" | "game";
 
 export default function App() {
   const bgmRef = useRef<HTMLAudioElement | null>(null);
@@ -56,6 +57,10 @@ export default function App() {
     );
   }
 
+  if (screen === "game") {
+    return <GameScreen />;
+  }
+
   if (selectedStory === "pipa") {
     return (
       <StoryIntro
@@ -77,7 +82,7 @@ export default function App() {
           "As though it were dearer than life itself.",
         ]}
         onContinue={() => {
-          console.log("Pipa intro complete");
+          setScreen("game");
         }}
       />
     );
