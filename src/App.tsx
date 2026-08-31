@@ -1,11 +1,17 @@
 import { useState } from "react";
 import loginClip from "./assets/Loggin_clip.MOV";
+import pipaStory01 from "./assets/pipastory_01.png";
+import StoryLibrary from "./components/StoryLibrary";
 import "./App.css";
 
-export default function App() {
-  const [finished, setFinished] = useState(false);
+type StoryId = "pipa" | "samurai" | "dream";
+type Screen = "opening" | "library" | "story";
 
-  if (!finished) {
+export default function App() {
+  const [screen, setScreen] = useState<Screen>("opening");
+  const [selectedStory, setSelectedStory] = useState<StoryId | null>(null);
+
+  if (screen === "opening") {
     return (
       <div className="login-screen">
         <video
@@ -14,7 +20,44 @@ export default function App() {
           autoPlay
           muted
           playsInline
-          onEnded={() => setFinished(true)}
+          onEnded={() => setScreen("library")}
+        />
+      </div>
+    );
+  }
+
+  if (screen === "library") {
+    return (
+      <StoryLibrary
+        onPick={(story) => {
+          setSelectedStory(story);
+          setScreen("story");
+        }}
+      />
+    );
+  }
+
+  if (selectedStory === "pipa") {
+    return (
+      <div
+        style={{
+          position: "fixed",
+          inset: 0,
+          background: "#000",
+          display: "grid",
+          placeItems: "center",
+          overflow: "hidden",
+        }}
+      >
+        <img
+          src={pipaStory01}
+          alt="The Girl with the Pipa"
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "contain",
+            display: "block",
+          }}
         />
       </div>
     );
@@ -22,8 +65,8 @@ export default function App() {
 
   return (
     <main className="story-placeholder">
-      <h1>Story Library</h1>
-      <p>Choose your story</p>
+      <h1>{selectedStory}</h1>
+      <p>Story intro will go here.</p>
     </main>
   );
 }
