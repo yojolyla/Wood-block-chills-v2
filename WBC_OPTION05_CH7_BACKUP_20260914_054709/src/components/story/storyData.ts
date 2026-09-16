@@ -1,0 +1,142 @@
+import pipaChoiceImage from "../../assets/story/WBC_Story_Choice_English.png";
+import pipaChapter2Image from "../../assets/story/pipastory_02.png";
+import pipaChapter3Image from "../../assets/story/pipastory_03.png";
+import pipaChapter4Image from "../../assets/story/pipastory_04.png";
+import pipaChapter4ChoiceImage from "../../assets/story/storyoption_02.png";
+import pipaChapter5Image from "../../assets/story/pipastory_05.png";
+import pipaChapter5ChoiceImage from "../../assets/story/storyoption_03.png";
+import pipaChapter6Image from "../../assets/story/pipastory_06.png";
+import pipaChapter6ChoiceImage from "../../assets/story/storyoption_04.png";
+
+export type StoryChoice = {
+  id: string;
+  label: string;
+  nextChapter: number;
+};
+
+export type StoryChapter = {
+  id: number;
+  image: string;
+  title: string;
+  lines: string[];
+  epilogue?: string;
+  choiceImage?: string;
+  choices?: StoryChoice[];
+  choiceZones?: {
+    left: string;
+    top: string;
+    width: string;
+    height: string;
+  }[];
+};
+
+export const STORY_CHAPTERS: Record<number, StoryChapter> = {
+  2: {
+    id: 2,
+    image: pipaChapter2Image,
+    title: "CHAPTER II · THE STRANGE OLD MAN",
+    lines: [
+      "The old man, of course, could not see.",
+      "And yet, sometimes, the child felt\nas though he were quietly watching him.",
+      "“Child. Won’t you come closer?”",
+    ],
+    epilogue: "And so, little by little, they came to rely on each other.",
+    choiceImage: pipaChoiceImage,
+    choices: [
+      { id: "warm-heart", label: "A Warm Heart", nextChapter: 2 },
+      { id: "lingering-gaze", label: "A Lingering Gaze", nextChapter: 2 },
+      { id: "mysterious-sound", label: "A Mysterious Sound", nextChapter: 2 },
+    ],
+  },
+  3: {
+    id: 3,
+    image: pipaChapter3Image,
+    title: "CHAPTER III · THE PIPA",
+    lines: [
+      "One day, the old man handed the girl an ancient pipa.",
+      "",
+      "“I truly hope……\nthat you are the one this pipa belongs to.”",
+    ],
+  },
+  4: {
+    id: 4,
+    image: pipaChapter4Image,
+    title: "CHAPTER IV · THE SOUND LEFT BEHIND",
+    lines: [
+      "That winter, the old man closed his eyes for the last time.",
+      "",
+      "The girl was left alone,\nplaying the song he had taught her.",
+      "",
+      "Strangely, that day,\nit felt as though the pipa began to weep before she did.",
+    ],
+    choiceImage: pipaChapter4ChoiceImage,
+    choices: [
+      { id: "one-precious-pipa", label: "His One Precious Pipa", nextChapter: 4 },
+      { id: "alone-again", label: "Alone Again", nextChapter: 4 },
+      { id: "painfully-familiar", label: "Strangely, Painfully Familiar", nextChapter: 4 },
+    ],
+    choiceZones: [
+      { left: "4.0%", top: "38.3%", width: "92.0%", height: "16.4%" },
+      { left: "4.0%", top: "55.4%", width: "92.0%", height: "16.3%" },
+      { left: "4.0%", top: "72.4%", width: "92.0%", height: "15.8%" },
+    ],
+  },
+  5: {
+    id: 5,
+    image: pipaChapter5Image,
+    title: "CHAPTER V · WHISPERS ON THE WIND",
+    lines: [
+      "People in the market began to stop and listen.",
+      "",
+      "Travelers passing through stopped as well.",
+      "",
+      "“There is a pipa player in the market whose music stirs the heart in a strange and powerful way.”",
+      "",
+      "At last, the rumor traveled beyond the palace walls.",
+      "",
+      "And one day, a royal messenger came to find her.",
+    ],
+    choiceImage: pipaChapter5ChoiceImage,
+    choices: [
+      { id: "old-mans-song", label: "Play the old man’s song exactly as he taught it.", nextChapter: 5 },
+      { id: "her-own-song", label: "Let her own heart enter the lingering melody and be drawn into a song of her own.", nextChapter: 5 },
+      { id: "cannot-stop", label: "Her sorrow runs too deep to keep playing, yet she cannot bring herself to stop.", nextChapter: 5 },
+    ],
+    choiceZones: [
+      { left: "4.0%", top: "37.0%", width: "92.0%", height: "15.5%" },
+      { left: "4.0%", top: "54.0%", width: "92.0%", height: "15.5%" },
+      { left: "4.0%", top: "71.0%", width: "92.0%", height: "15.5%" },
+    ],
+  },
+  6: {
+    id: 6,
+    image: pipaChapter6Image,
+    title: "CHAPTER VI · A STRANGE LONGING",
+    lines: [
+      "When the final string fell silent,",
+      "",
+      "tears were already running down the young king’s cheeks.",
+      "",
+      "“How strange……”",
+      "",
+      "“I have never heard this melody before. Why, then, does it feel so painfully familiar?”",
+      "",
+      "The girl, too, would carry the memory of his tears with her for a long time.",
+      "",
+      "The king commanded that from that day forward, she would play close by his side each day.",
+    ],
+    choiceImage: pipaChapter6ChoiceImage,
+    choices: [
+      { id: "dreamed-future", label: "This is the future she had always dreamed of. She is ready, and sets out for the palace.", nextChapter: 6 },
+      { id: "fear-beyond-market", label: "She has never lived beyond the market, and fear alone makes her hesitate.", nextChapter: 6 },
+      { id: "ask-the-pipa", label: "She asks the pipa. The instrument that leaves her with nothing but lingering ache, of course, gives no answer.", nextChapter: 6 },
+    ],
+    choiceZones: [
+      { left: "3.0%", top: "43.2%", width: "94.0%", height: "15.8%" },
+      { left: "3.0%", top: "59.8%", width: "94.0%", height: "15.8%" },
+      { left: "3.0%", top: "76.8%", width: "94.0%", height: "16.0%" },
+    ],
+  },
+};
+
+export const FIRST_POST_CLEAR_CHAPTER = 2;

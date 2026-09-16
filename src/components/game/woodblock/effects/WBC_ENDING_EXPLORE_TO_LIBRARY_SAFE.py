@@ -1,0 +1,153 @@
+from pathlib import Path
+import shutil
+from datetime import datetime
+
+ROOT = Path("/workspaces/Wood-block-chills-v2")
+FLOW = ROOT / "src/components/story/StoryGameFlow.tsx"
+ILL = ROOT / "src/components/story/StoryIllustrationScreen.tsx"
+INTRO = ROOT / "src/components/StoryIntro.tsx"
+GAME = ROOT / "src/components/game/GameScreen.tsx"
+APP = ROOT / "src/App.tsx"
+
+def stop(msg):
+    raise SystemExit("STOP - " + msg + "\nNo file was changed.")
+
+for p in (FLOW, ILL, INTRO, GAME, APP):
+    if not p.exists():
+        stop("missing required file: " + str(p.relative_to(ROOT)))
+
+flow = FLOW.read_text(encoding="utf-8")
+ill = ILL.read_text(encoding="utf-8")
+intro = INTRO.read_text(encoding="utf-8")
+game = GAME.read_text(encoding="utf-8")
+app = APP.read_text(encoding="utf-8")
+
+for token in [
+    'export default function StoryGameFlow({ children }: Props) {',
+    'const finishStory = () => {',
+    'if (chapter.isEnding) {',
+    'onContinue={finishStory}',
+]:
+    if token not in flow:
+        stop("StoryGameFlow.tsx differs from confirmed state: " + token)
+
+for token in [
+    'export default function StoryIllustrationScreen({ chapter, onContinue }: Props) {',
+]:
+    if token not in ill:
+        stop("StoryIllustrationScreen.tsx differs from confirmed state: " + token)
+
+for token in [
+    'onContinue: () => void;',
+    'Continue ›',
+]:
+    if token not in intro:
+        stop("StoryIntro.tsx differs from confirmed state: " + token)
+
+for token in [
+    'export default function GameScreen() {',
+    '<StoryGameFlow>',
+]:
+    if token not in game:
+        stop("GameScreen.tsx differs from confirmed state: " + token)
+
+for token in [
+    'if (screen === "game") {',
+    'return <GameScreen />;',
+]:
+    if token not in app:
+        stop("App.tsx differs from expected current state: " + token)
+
+if "onEndingExplore" in flow or "buttonLabel?: string;" in intro or "onReturnToLibrary" in game:
+    stop("Ending EXPLORE flow already appears to be installed")
+
+intro = intro.replace(
+    '  onContinue: () => void;\n  textLayout?: "default" | "top-right" | "old-man-quote";',
+    '  onContinue: () => void;\n  buttonLabel?: string;\n  textLayout?: "default" | "top-right" | "old-man-quote";',
+    1,
+)
+
+intro = intro.replace(
+    'export default function StoryIntro({ image, title, lines, onContinue, textLayout = "default" }: Props) {',
+    'export default function StoryIntro({ image, title, lines, onContinue, buttonLabel = "Continue ›", textLayout = "default" }: Props) {',
+    1,
+)
+
+intro = intro.replace(
+    '            Continue ›',
+    '            {buttonLabel}',
+    1,
+)
+
+needle = '        textLayout={chapter.textLayout ?? "default"}\n        onContinue={() => {'
+replacement = '        textLayout={chapter.textLayout ?? "default"}\n        buttonLabel={chapter.isEnding ? "EXPLORE" : "Continue ›"}\n        onContinue={() => {'
+if ill.count(needle) != 1:
+    stop("Could not find StoryIllustrationScreen insertion point exactly once")
+ill = ill.replace(needle, replacement, 1)
+
+flow = flow.replace(
+    'type Props = {\n  children: (controls: {',
+    'type Props = {\n  onEndingExplore: () => void;\n  children: (controls: {',
+    1,
+)
+flow = flow.replace(
+    'export default function StoryGameFlow({ children }: Props) {',
+    'export default function StoryGameFlow({ children, onEndingExplore }: Props) {',
+    1,
+)
+
+old_finish = '  const finishStory = () => {\n    saveReplayChapterId(chapter.id);\n    setStoryThumbnailChapterId(chapter.id);\n\n    const next = chapter.id + 1;\n\n    if (chapter.isEnding) {\n      localStorage.setItem(STORAGE_KEY, String(FIRST_POST_CLEAR_CHAPTER));\n    } else if (STORY_CHAPTERS[next]) {\n      localStorage.setItem(STORAGE_KEY, String(next));\n    } else {\n      localStorage.setItem(STORAGE_KEY, String(FIRST_POST_CLEAR_CHAPTER));\n    }\n\n    setStoryVisible(false);\n\n    window.setTimeout(() => {\n      setStoryOpen(false);\n      setStage("hidden");\n      requestAnimationFrame(() => {\n        requestAnimationFrame(() => setGameVisible(true));\n      });\n    }, 260);\n  };'
+new_finish = '  const finishStory = () => {\n    saveReplayChapterId(chapter.id);\n    setStoryThumbnailChapterId(chapter.id);\n\n    const next = chapter.id + 1;\n\n    if (chapter.isEnding) {\n      localStorage.setItem(STORAGE_KEY, String(FIRST_POST_CLEAR_CHAPTER));\n      setStoryVisible(false);\n\n      window.setTimeout(() => {\n        setStoryOpen(false);\n        setStage("hidden");\n        onEndingExplore();\n      }, 260);\n      return;\n    }\n\n    if (STORY_CHAPTERS[next]) {\n      localStorage.setItem(STORAGE_KEY, String(next));\n    } else {\n      localStorage.setItem(STORAGE_KEY, String(FIRST_POST_CLEAR_CHAPTER));\n    }\n\n    setStoryVisible(false);\n\n    window.setTimeout(() => {\n      setStoryOpen(false);\n      setStage("hidden");\n      requestAnimationFrame(() => {\n        requestAnimationFrame(() => setGameVisible(true));\n      });\n    }, 260);\n  };'
+if flow.count(old_finish) != 1:
+    stop("Could not find finishStory block exactly once")
+flow = flow.replace(old_finish, new_finish, 1)
+
+game = game.replace(
+    'export default function GameScreen() {\n  return (\n    <StoryGameFlow>',
+    'type Props = {\n  onReturnToLibrary: () => void;\n};\n\nexport default function GameScreen({ onReturnToLibrary }: Props) {\n  return (\n    <StoryGameFlow onEndingExplore={onReturnToLibrary}>',
+    1,
+)
+
+app_old = '  if (screen === "game") {\n    return <GameScreen />;\n  }'
+app_new = '  if (screen === "game") {\n    return (\n      <GameScreen\n        onReturnToLibrary={() => {\n          if (bgmRef.current) {\n            bgmRef.current.pause();\n            bgmRef.current.currentTime = 0;\n          }\n          setSelectedStory(null);\n          setScreen("library");\n        }}\n      />\n    );\n  }'
+if app.count(app_old) != 1:
+    stop("Could not find App game screen block exactly once")
+app = app.replace(app_old, app_new, 1)
+
+stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+backup_root = ROOT / f"WBC_ENDING_EXPLORE_LIBRARY_BACKUP_{stamp}"
+targets = {FLOW: flow, ILL: ill, INTRO: intro, GAME: game, APP: app}
+
+for p in targets:
+    bp = backup_root / p.relative_to(ROOT)
+    bp.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(p, bp)
+
+try:
+    for p, text in targets.items():
+        p.write_text(text, encoding="utf-8")
+    verify = {
+        FLOW: ['onEndingExplore: () => void;', 'onEndingExplore();'],
+        ILL: ['buttonLabel={chapter.isEnding ? "EXPLORE" : "Continue ›"}'],
+        INTRO: ['buttonLabel?: string;', '{buttonLabel}'],
+        GAME: ['onReturnToLibrary: () => void;', '<StoryGameFlow onEndingExplore={onReturnToLibrary}>'],
+        APP: ['onReturnToLibrary={() => {', 'setScreen("library");', 'bgmRef.current.pause();'],
+    }
+    for p, tokens in verify.items():
+        written = p.read_text(encoding="utf-8")
+        for token in tokens:
+            if token not in written:
+                raise RuntimeError(f"verification failed in {p.name}: {token}")
+except Exception as exc:
+    for p in targets:
+        bp = backup_root / p.relative_to(ROOT)
+        if bp.exists():
+            shutil.copy2(bp, p)
+    raise SystemExit("FAILED - previous files restored: " + str(exc))
+
+print("OK - final ending EXPLORE flow installed")
+print("Normal chapters: Continue")
+print("Ending I / II / III: EXPLORE")
+print("EXPLORE -> Story Library")
+print("Pipa BGM stops and rewinds on library return")
+print("ROLLBACK:", backup_root)

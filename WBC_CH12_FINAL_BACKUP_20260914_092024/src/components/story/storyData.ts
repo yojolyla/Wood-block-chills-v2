@@ -1,0 +1,316 @@
+import pipaChoiceImage from "../../assets/story/WBC_Story_Choice_English.png";
+import pipaChapter2Image from "../../assets/story/pipastory_02.png";
+import pipaChapter3Image from "../../assets/story/pipastory_03.png";
+import pipaChapter4Image from "../../assets/story/pipastory_04.png";
+import pipaChapter4ChoiceImage from "../../assets/story/storyoption_02.png";
+import pipaChapter5Image from "../../assets/story/pipastory_05.png";
+import pipaChapter5ChoiceImage from "../../assets/story/storyoption_03.png";
+import pipaChapter6Image from "../../assets/story/pipastory_06.png";
+import pipaChapter6ChoiceImage from "../../assets/story/storyoption_04.png";
+import pipaChapter7Image from "../../assets/story/pipastory_07.png";
+import pipaChapter7ChoiceImage from "../../assets/story/storyoption_05.png";
+import pipaChapter8Image from "../../assets/story/pipastory_08.png";
+import pipaChapter8ChoiceImage from "../../assets/story/storyoption_06.png";
+import pipaChapter9Image from "../../assets/story/pipastory_09.png";
+import pipaChapter10Image from "../../assets/story/pipastory_10.png";
+import pipaChapter11Image from "../../assets/story/pipastory_11.png";
+import pipaChapter11ChoiceImage from "../../assets/story/storyoption_08.png";
+import pipaChapter10ChoiceImage from "../../assets/story/storyoption_07.png";
+
+export type StoryChoice = {
+  id: string;
+  label: string;
+  nextChapter: number;
+};
+
+export type StoryChapter = {
+  id: number;
+  image: string;
+  title: string;
+  lines: string[];
+  epilogue?: string;
+  choiceImage?: string;
+  choices?: StoryChoice[];
+  choiceZones?: {
+    left: string;
+    top: string;
+    width: string;
+    height: string;
+  }[];
+  textLayout?: "default" | "top-right";
+  postlude?: {
+    title?: string;
+    lines: string[];
+    textLayout?: "old-man-quote";
+  };
+};
+
+export const STORY_CHAPTERS: Record<number, StoryChapter> = {
+  2: {
+    id: 2,
+    image: pipaChapter2Image,
+    title: "CHAPTER II · THE STRANGE OLD MAN",
+    lines: [
+      "The old man, of course, could not see.",
+      "And yet, sometimes, the child felt\nas though he were quietly watching him.",
+      "“Child. Won’t you come closer?”",
+    ],
+    epilogue: "And so, little by little, they came to rely on each other.",
+    choiceImage: pipaChoiceImage,
+    choices: [
+      { id: "warm-heart", label: "A Warm Heart", nextChapter: 2 },
+      { id: "lingering-gaze", label: "A Lingering Gaze", nextChapter: 2 },
+      { id: "mysterious-sound", label: "A Mysterious Sound", nextChapter: 2 },
+    ],
+  },
+  3: {
+    id: 3,
+    image: pipaChapter3Image,
+    title: "CHAPTER III · THE PIPA",
+    lines: [
+      "One day, the old man handed the girl an ancient pipa.",
+      "",
+      "“I truly hope……\nthat you are the one this pipa belongs to.”",
+    ],
+  },
+  4: {
+    id: 4,
+    image: pipaChapter4Image,
+    title: "CHAPTER IV · THE SOUND LEFT BEHIND",
+    lines: [
+      "That winter, the old man closed his eyes for the last time.",
+      "",
+      "The girl was left alone,\nplaying the song he had taught her.",
+      "",
+      "Strangely, that day,\nit felt as though the pipa began to weep before she did.",
+    ],
+    choiceImage: pipaChapter4ChoiceImage,
+    choices: [
+      { id: "one-precious-pipa", label: "His One Precious Pipa", nextChapter: 4 },
+      { id: "alone-again", label: "Alone Again", nextChapter: 4 },
+      { id: "painfully-familiar", label: "Strangely, Painfully Familiar", nextChapter: 4 },
+    ],
+    choiceZones: [
+      { left: "4.0%", top: "38.3%", width: "92.0%", height: "16.4%" },
+      { left: "4.0%", top: "55.4%", width: "92.0%", height: "16.3%" },
+      { left: "4.0%", top: "72.4%", width: "92.0%", height: "15.8%" },
+    ],
+  },
+  5: {
+    id: 5,
+    image: pipaChapter5Image,
+    title: "CHAPTER V · WHISPERS ON THE WIND",
+    lines: [
+      "People in the market began to stop and listen.",
+      "",
+      "Travelers passing through stopped as well.",
+      "",
+      "“There is a pipa player in the market whose music stirs the heart in a strange and powerful way.”",
+      "",
+      "At last, the rumor traveled beyond the palace walls.",
+      "",
+      "And one day, a royal messenger came to find her.",
+    ],
+    choiceImage: pipaChapter5ChoiceImage,
+    choices: [
+      { id: "old-mans-song", label: "Play the old man’s song exactly as he taught it.", nextChapter: 5 },
+      { id: "her-own-song", label: "Let her own heart enter the lingering melody and be drawn into a song of her own.", nextChapter: 5 },
+      { id: "cannot-stop", label: "Her sorrow runs too deep to keep playing, yet she cannot bring herself to stop.", nextChapter: 5 },
+    ],
+    choiceZones: [
+      { left: "4.0%", top: "37.0%", width: "92.0%", height: "15.5%" },
+      { left: "4.0%", top: "54.0%", width: "92.0%", height: "15.5%" },
+      { left: "4.0%", top: "71.0%", width: "92.0%", height: "15.5%" },
+    ],
+  },
+  6: {
+    id: 6,
+    image: pipaChapter6Image,
+    title: "CHAPTER VI · A STRANGE LONGING",
+    lines: [
+      "When the final string fell silent,",
+      "",
+      "tears were already running down the young king’s cheeks.",
+      "",
+      "“How strange……”",
+      "",
+      "“I have never heard this melody before. Why, then, does it feel so painfully familiar?”",
+      "",
+      "The girl, too, would carry the memory of his tears with her for a long time.",
+      "",
+      "The king commanded that from that day forward, she would play close by his side each day.",
+    ],
+    choiceImage: pipaChapter6ChoiceImage,
+    choices: [
+      { id: "dreamed-future", label: "This is the future she had always dreamed of. She is ready, and sets out for the palace.", nextChapter: 6 },
+      { id: "fear-beyond-market", label: "She has never lived beyond the market, and fear alone makes her hesitate.", nextChapter: 6 },
+      { id: "ask-the-pipa", label: "She asks the pipa. The instrument that leaves her with nothing but lingering ache, of course, gives no answer.", nextChapter: 6 },
+    ],
+    choiceZones: [
+      { left: "3.0%", top: "43.2%", width: "94.0%", height: "15.8%" },
+      { left: "3.0%", top: "59.8%", width: "94.0%", height: "15.8%" },
+      { left: "3.0%", top: "76.8%", width: "94.0%", height: "16.0%" },
+    ],
+  },
+  7: {
+    id: 7,
+    image: pipaChapter7Image,
+    title: "CHAPTER VII · THE TWO CHILDREN",
+    lines: [
+      "Many seasons passed through the palace.",
+      "",
+      "The young king grew into a king,",
+      "",
+      "and the child of the market became a beautiful musician.",
+      "",
+      "Then, one day,",
+      "",
+      "he began to seek her out even on the days when there was no pipa between them.",
+    ],
+    choiceImage: pipaChapter7ChoiceImage,
+    choices: [
+      { id: "quiet-smile", label: "A Quiet Smile", nextChapter: 7 },
+      { id: "same-question", label: "The Same Question", nextChapter: 7 },
+      { id: "only-while-playing", label: "Only While Playing", nextChapter: 7 },
+    ],
+    choiceZones: [
+      { left: "2.8%", top: "42.9%", width: "94.4%", height: "16.1%" },
+      { left: "2.8%", top: "59.7%", width: "94.4%", height: "17.0%" },
+      { left: "2.8%", top: "77.4%", width: "94.4%", height: "18.0%" },
+    ],
+  },
+  8: {
+    id: 8,
+    image: pipaChapter8Image,
+    title: "CHAPTER VIII · THE QUEEN",
+    lines: [
+      "“Now, more than your music,",
+      "",
+      "I wish for you to remain by my side.”",
+      "",
+      "The orphan of the market became the queen.",
+      "",
+      "People called it",
+      "",
+      "the most beautiful love in all the world.",
+    ],
+    choiceImage: pipaChapter8ChoiceImage,
+    choices: [
+      { id: "stay-by-his-side", label: "Stay by His Side", nextChapter: 8 },
+      { id: "hide-her-heart", label: "Hide Her Heart", nextChapter: 8 },
+      { id: "ask-his-heart", label: "Ask His Heart", nextChapter: 8 },
+    ],
+    choiceZones: [
+      { left: "3.0%", top: "42.6%", width: "94.0%", height: "15.8%" },
+      { left: "3.0%", top: "59.3%", width: "94.0%", height: "16.4%" },
+      { left: "3.0%", top: "76.3%", width: "94.0%", height: "18.0%" },
+    ],
+  },
+  9: {
+    id: 9,
+    image: pipaChapter9Image,
+    title: "CHAPTER IX · THE DREAM",
+    lines: [
+      "That night, the queen dreamed.",
+      "",
+      "A palace in flames.",
+      "",
+      "A bloodstained skirt.",
+      "",
+      "A woman running, clutching her belly.",
+      "",
+      "And then—",
+      "",
+      "From somewhere, the sound of a pipa drifted through the dream.",
+    ],
+  },
+  10: {
+    id: 10,
+    image: pipaChapter10Image,
+    title: "CHAPTER X · THE VANISHED",
+    lines: [
+      "In the old records,",
+      "",
+      "several names had been erased.",
+      "",
+      "A king slain in the rebellion.",
+      "",
+      "A heavily pregnant queen,",
+      "",
+      "killed while fleeing for her life.",
+      "",
+      "The loyal retainers",
+      "",
+      "who fought desperately to protect them.",
+      "",
+      "And among them,",
+      "",
+      "a court musician who remained at the king and queen’s side until the very end—",
+      "",
+      "and then vanished.",
+      "",
+      "And then……",
+      "",
+      "the child in the queen’s womb,",
+      "",
+      "whose fate was never known.",
+    ],
+    choiceImage: pipaChapter10ChoiceImage,
+    choices: [
+      { id: "follow-the-woman", label: "Follow the Woman", nextChapter: 10 },
+      { id: "follow-the-pipa", label: "Follow the Pipa", nextChapter: 10 },
+      { id: "wake-in-fear", label: "Wake in Fear", nextChapter: 10 },
+    ],
+    choiceZones: [
+      { left: "2.9%", top: "42.4%", width: "94.5%", height: "15.2%" },
+      { left: "2.9%", top: "58.3%", width: "94.5%", height: "17.6%" },
+      { left: "2.9%", top: "76.6%", width: "94.5%", height: "17.9%" },
+    ],
+    textLayout: "top-right",
+    postlude: {
+      lines: [
+        "“I truly hope",
+        "",
+        "that you are the one this pipa belongs to.”",
+      ],
+      textLayout: "old-man-quote",
+    },
+  },
+  11: {
+    id: 11,
+    image: pipaChapter11Image,
+    title: "CHAPTER XI · MY NAME",
+    lines: [
+      "In the final dream,",
+      "",
+      "the woman finally gave birth.",
+      "",
+      "Before she died,",
+      "",
+      "she looked upon her child’s face just once.",
+      "",
+      "That face was—",
+      "",
+      "me.",
+      "",
+      "",
+      "",
+      "The king I loved",
+      "",
+      "was the son of the man who killed my parents.",
+    ],
+    choiceImage: pipaChapter11ChoiceImage,
+    choices: [
+      { id: "oldest-court-lady", label: "The Oldest Court Lady", nextChapter: 11 },
+      { id: "deeper-into-music", label: "Deeper Into the Music", nextChapter: 11 },
+      { id: "turn-away-truth", label: "Turn Away from the Truth", nextChapter: 11 },
+    ],
+    choiceZones: [
+      { left: "2.9%", top: "42.1%", width: "94.3%", height: "15.6%" },
+      { left: "2.9%", top: "58.0%", width: "94.3%", height: "16.6%" },
+      { left: "2.9%", top: "75.7%", width: "94.3%", height: "17.6%" },
+    ],
+  },
+};
+
+export const FIRST_POST_CLEAR_CHAPTER = 2;

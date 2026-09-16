@@ -1,10 +1,28 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import uiLayer from "../../../assets/ui/Wood_block_ui_final_jihye_forever.png";
+import settingsPanelEnglish from "../../../assets/ui/WBC_Settings_Panel_English.png";
 import woodBlockRed from "../../../assets/ui/wood_block_red_game_source.png";
 import woodBlockBrown from "../../../assets/ui/wood_block_brown_original_clean_alpha.png";
-import pipaStoryThumbnail from "../../../assets/ui/pipa_story_thumbnail.jpeg";
+import { StoryThumbnailReplay } from "../../story/StoryReplayManager";
 import "./WoodBlockGame.css";
+import WoodClearBurst from "./effects/WoodClearBurst";
+import { WOOD_CLEAR_BURST_MS } from "./effects/woodClearBurstConfig";
+import { playWoodThunk, playWoodCrash, setSfxVolume } from "../../../lib/sounds";
+import { STORY_CHAPTERS } from "../../story/storyData";
+
+// ===== WBC SFX CONTROL HOOK =====
+// FUTURE SETTINGS:
+//   SFX ON/OFF -> connect here later
+//   SFX VOLUME -> connect here later
+// SEARCH KEY: WBC SFX CONTROL HOOK
+//
+// IMPORTANT:
+//   SFX only.
+//   DO NOT connect BGM here.
+//   DO NOT import old YouTube BGM here.
+//   External MP4 BGM is separate.
+
 
 const SIZE = 10;
 type Shape = number[][];
@@ -14,6 +32,9 @@ type ShowerStar = { id: number; left: number; top: number; style: React.CSSPrope
 
 type Props = {
   onAllClear?: () => void;
+  storyThumbnailChapterId: number;
+  onStoryThumbnailClick: () => void;
+  onResetToLibrary: () => void;
 };
 
 const SHAPES: Shape[] = [
@@ -141,17 +162,11 @@ const grainStyle = (r: number, c: number): React.CSSProperties => ({
   backgroundColor: "transparent",
 });
 
-const makeStar = (angleDeg: number, dist: number, scale: number): React.CSSProperties => {
-  const rad = (angleDeg * Math.PI) / 180;
-  return {
-    ["--dx" as never]: `${Math.cos(rad) * dist}px`,
-    ["--dy" as never]: `${Math.sin(rad) * dist}px`,
-    ["--sc" as never]: scale,
-    ["--rt" as never]: `${180 + Math.random() * 360}deg`,
-  } as React.CSSProperties;
-};
-
-export default function WoodBlockGame({ onAllClear }: Props) {
+export default function WoodBlockGame({ onAllClear, storyThumbnailChapterId, onStoryThumbnailClick, onResetToLibrary }: Props) {
+  const storyTitle =
+    storyThumbnailChapterId === 1
+      ? "CHAPTER I · CHILD OF THE MARKET"
+      : STORY_CHAPTERS[storyThumbnailChapterId]?.title || "THE GIRL WITH THE PIPA";
   const [board, setBoard] = useState<number[][]>(emptyBoard);
   const [tray, setTray] = useState<Piece[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
@@ -159,13 +174,60 @@ export default function WoodBlockGame({ onAllClear }: Props) {
   const [dragging, setDragging] = useState(false);
   const [dragPoint, setDragPoint] = useState<{ x: number; y: number } | null>(null);
   const [clearing, setClearing] = useState<Set<string>>(new Set());
-  const [bursts, setBursts] = useState<Burst[]>([]);
+  const [, setBursts] = useState<Burst[]>([]);
   const [shower, setShower] = useState<ShowerStar[]>([]);
   const [boardShake, setBoardShake] = useState(false);
   const [clearMode, setClearMode] = useState<"none" | "single" | "combo" | "all">("none");
+  const [clearBurst, setClearBurst] = useState<{ eventId: number; cells: { r: number; c: number }[] } | null>(null);
   const [gameStageScale, setGameStageScale] = useState(1);
   const [score, setScore] = useState(0);
   const [best, setBest] = useState(0);
+
+  // ===== WBC_SETTINGS_PANEL_V1 =====
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+  const [sfxEnabled, setSfxEnabled] = useState(() => localStorage.getItem("wbc-sfx-enabled") !== "0");
+  const [sfxVolume, setSfxVolumePercent] = useState(() => {
+    const raw = Number(localStorage.getItem("wbc-sfx-volume"));
+    return Number.isFinite(raw) && raw >= 0 && raw <= 100 ? raw : 53;
+  });
+  const [bgmEnabled, setBgmEnabled] = useState(() => localStorage.getItem("wbc-bgm-enabled") !== "0");
+  const [bgmVolume, setBgmVolume] = useState(() => {
+    const raw = Number(localStorage.getItem("wbc-bgm-volume"));
+    return Number.isFinite(raw) && raw >= 0 && raw <= 100 ? raw : 45;
+  });
+  const [language, setLanguage] = useState<"en" | "ko">(() =>
+    localStorage.getItem("wbc-language") === "ko" ? "ko" : "en"
+  );
+
+  useEffect(() => {
+    localStorage.setItem("wbc-sfx-enabled", sfxEnabled ? "1" : "0");
+    localStorage.setItem("wbc-sfx-volume", String(sfxVolume));
+    setSfxVolume(sfxEnabled ? (sfxVolume / 100) * 3 : 0);
+  }, [sfxEnabled, sfxVolume]);
+
+  useEffect(() => {
+    localStorage.setItem("wbc-bgm-enabled", bgmEnabled ? "1" : "0");
+    localStorage.setItem("wbc-bgm-volume", String(bgmVolume));
+    window.dispatchEvent(new Event("wbc-audio-settings-changed"));
+  }, [bgmEnabled, bgmVolume]);
+
+  useEffect(() => {
+    localStorage.setItem("wbc-language", language);
+  }, [language]);
+
+  useEffect(() => {
+    if (!settingsOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setResetConfirmOpen(false);
+        setSettingsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [settingsOpen]);
+
   const [gameOver, setGameOver] = useState(false);
   const boardRef = useRef<HTMLDivElement>(null);
 
@@ -219,7 +281,12 @@ export default function WoodBlockGame({ onAllClear }: Props) {
     const postClear = next.map((row) => row.slice());
     cellsToClear.forEach((key) => { const [ri, ci] = key.split(",").map(Number); postClear[ri][ci] = 0; });
     const newTrayList = tray.filter((p) => p.id !== selectedPiece.id);
-    setBoard(next); setTray(newTrayList.length === 0 ? newTray(postClear) : newTrayList); setSelected(null); setHover(null);
+    setBoard(next);
+
+      // ===== WBC SFX: PLACE =====
+      // V1 source: src/assets/sfx/place.mp3
+      // Future ON/OFF + volume -> WBC SFX CONTROL HOOK
+      playWoodThunk(); setTray(newTrayList.length === 0 ? newTray(postClear) : newTrayList); setSelected(null); setHover(null);
 
     const linesCleared = fullRows.length + fullCols.length;
     const lineTable = [0, 100, 250, 500, 900];
@@ -227,20 +294,18 @@ export default function WoodBlockGame({ onAllClear }: Props) {
     setScore((s) => s + placedCount + lineBonus);
 
     const boardWillBeEmpty = cellsToClear.size > 0 && next.every((row, ri) => row.every((v, ci) => v === 0 || cellsToClear.has(`${ri},${ci}`)));
-    if (boardWillBeEmpty) onAllClear?.();
-
     if (cellsToClear.size > 0) {
       setClearMode(boardWillBeEmpty ? "all" : linesCleared >= 2 ? "combo" : "single");
       setClearing(cellsToClear);
-      const burstList: Burst[] = [];
-      cellsToClear.forEach((key) => {
-        const [ri, ci] = key.split(",").map(Number), starCount = linesCleared >= 3 ? 6 : 4, stars: React.CSSProperties[] = [];
-        for (let k = 0; k < starCount; k++) stars.push(makeStar((360 / starCount) * k + Math.random() * 30, 28 + Math.random() * 22, 0.6 + Math.random() * 0.7));
-        burstList.push({ id: Math.random(), r: ri, c: ci, stars });
+      setBursts([]);
+      setBoardShake(false);
+      const burstCells = Array.from(cellsToClear).map((key) => {
+        const [r, c] = key.split(",").map(Number);
+        return { r, c };
       });
-      setBursts(burstList);
-      if (linesCleared >= 2) { setBoardShake(true); setTimeout(() => setBoardShake(false), 500); }
-      if (linesCleared >= 3) triggerShower(40 + linesCleared * 8);
+      setClearBurst({ eventId: Date.now(), cells: burstCells });
+
+
       setTimeout(() => {
         setBoard((b) => {
           const cleared = b.map((row) => row.slice());
@@ -248,9 +313,10 @@ export default function WoodBlockGame({ onAllClear }: Props) {
           return cleared;
         });
         setClearing(new Set());
-        setBursts([]);
+        setClearBurst(null);
         setClearMode("none");
-      }, boardWillBeEmpty ? 820 : linesCleared >= 2 ? 720 : 640);
+        if (boardWillBeEmpty) onAllClear?.();
+      }, WOOD_CLEAR_BURST_MS);
     }
   }, [board, selectedPiece, tray, triggerShower, onAllClear]);
 
@@ -270,7 +336,7 @@ export default function WoodBlockGame({ onAllClear }: Props) {
     const overlapW = Math.max(0, Math.min(pieceRight, rect.right) - Math.max(pieceLeft, rect.left));
     const overlapH = Math.max(0, Math.min(pieceBottom, rect.bottom) - Math.max(pieceTop, rect.top));
     const boardCoverage = (overlapW * overlapH) / Math.max(1, (cols * cellW) * (rows * cellH));
-    if (boardCoverage < 0.95) return null;
+    if (boardCoverage < 0.75) return null;
 
     const rawC = (pieceLeft - rect.left) / cellW;
     const rawR = (pieceTop - rect.top) / cellH;
@@ -286,7 +352,7 @@ export default function WoodBlockGame({ onAllClear }: Props) {
     }
 
     // Only accept a nearby snap. This prevents a blocked area from jumping to a distant free spot.
-    return best && bestDistance <= 0.75 ? best : null;
+    return best && bestDistance <= 1.15 ? best : null;
   }, [board]);
 
   const lastValidKey = useRef<string | null>(null);
@@ -324,6 +390,7 @@ export default function WoodBlockGame({ onAllClear }: Props) {
   }, [dragging, selectedPiece, board, place, pointToAnchor]);
 
   const startDrag = (e: React.PointerEvent, piece: Piece) => {
+    if (settingsOpen) return;
     if (!anyPlacement(board, piece.shape)) return;
     e.preventDefault(); e.stopPropagation(); try { (e.currentTarget as Element).releasePointerCapture?.(e.pointerId); } catch {}
     setSelected(piece.id); setDragging(true); setDragPoint({ x: e.clientX, y: e.clientY });
@@ -337,7 +404,68 @@ export default function WoodBlockGame({ onAllClear }: Props) {
     return s;
   }, [selectedPiece, hover, board]);
 
-  const reset = () => { setBoard(emptyBoard()); setTray(newTray()); setSelected(null); setHover(null); setDragging(false); setDragPoint(null); setScore(0); setGameOver(false); setClearing(new Set()); setBursts([]); setShower([]); setClearMode("none"); };
+  const reset = () => { setBoard(emptyBoard()); setTray(newTray()); setSelected(null); setHover(null); setDragging(false); setDragPoint(null); setScore(0); setGameOver(false); setClearing(new Set()); setBursts([]); setShower([]); setClearMode("none"); setClearBurst(null); };
+  const openSettings = () => {
+    pendingPoint.current = null;
+    lastPreviewAnchor.current = null;
+    lastValidKey.current = null;
+    if (rafId.current != null) {
+      cancelAnimationFrame(rafId.current);
+      rafId.current = null;
+    }
+    setDragging(false);
+    setDragPoint(null);
+    setSelected(null);
+    setHover(null);
+    setResetConfirmOpen(false);
+    setSettingsOpen(true);
+  };
+
+  const closeSettings = () => {
+    setResetConfirmOpen(false);
+    setSettingsOpen(false);
+  };
+
+  const resetEverythingExceptBest = () => {
+    localStorage.removeItem("wbc-story-next-chapter");
+    localStorage.removeItem("wbc-story-last-viewed-chapter");
+
+    reset();
+    closeSettings();
+    onResetToLibrary();
+  };
+
+  const settingsText =
+    language === "ko"
+      ? {
+          title: "설정",
+          sfx: "효과음",
+          bgm: "배경음악",
+          language: "언어",
+          on: "켜짐",
+          off: "꺼짐",
+          reset: "게임 리셋",
+          resetHint: "스토리와 현재 게임 진행을 처음부터 시작합니다. BEST 점수는 유지됩니다.",
+          confirmTitle: "처음부터 다시 시작할까요?",
+          confirmBody: "스토리 진행과 현재 게임은 초기화되지만 BEST 점수와 설정값은 그대로 유지됩니다.",
+          cancel: "취소",
+          confirm: "리셋",
+        }
+      : {
+          title: "SETTINGS",
+          sfx: "SOUND EFFECTS",
+          bgm: "BACKGROUND MUSIC",
+          language: "LANGUAGE",
+          on: "ON",
+          off: "OFF",
+          reset: "RESET GAME",
+          resetHint: "Restart the story and current game from the beginning. BEST score is preserved.",
+          confirmTitle: "Start over from the beginning?",
+          confirmBody: "Story progress and the current game will reset. BEST score and settings will be preserved.",
+          cancel: "CANCEL",
+          confirm: "RESET",
+        };
+
 
   return (
     <div className="wbc-viewport" style={{ width: 1024 * gameStageScale, height: 1536 * gameStageScale }}>
@@ -351,7 +479,10 @@ export default function WoodBlockGame({ onAllClear }: Props) {
           </div>
 
           <div className="wbc-story-thumb-frame">
-            <img className="wbc-story-thumb" src={pipaStoryThumbnail} alt="현재 스토리" draggable={false} />
+            <StoryThumbnailReplay
+              chapterId={storyThumbnailChapterId}
+              onClick={onStoryThumbnailClick}
+            />
           </div>
 
           <div className="wbc-header-score">
@@ -375,17 +506,24 @@ export default function WoodBlockGame({ onAllClear }: Props) {
           </div>
         </div>
 
-        <div className="wbc-story-title-text">CHAPTER I · A LITTLE FLOWER IN THE MUD</div>
+        <div className="wbc-story-title-text">{storyTitle}</div>
+
+        <button
+          type="button"
+          className="wbc-settings-hotspot"
+          aria-label="Open settings"
+          onClick={openSettings}
+        />
 
         <div className="wbc-score"><span>SCORE</span><strong>{score}</strong></div>
         <div className="wbc-best"><span>BEST</span><strong>{best}</strong></div>
 
-        <div ref={boardRef} className={`wbc-board ${boardShake ? "board-shake" : ""} clear-${clearMode}`}>
+        <div ref={boardRef} className={`wbc-board ${boardShake ? "board-shake" : ""} clear-${clearMode} ${clearBurst ? "wcb-active" : ""}`}>
           {board.map((row, r) => row.map((cell, c) => {
             const key = `${r},${c}`, filled = cell === 1, isClearing = clearing.has(key), previewOk = previewSet.has(`${r},${c},1`);
             return <div key={key} className={`wbc-cell ${filled ? "filled" : ""} ${isClearing ? "cell-clearing" : ""} ${previewOk ? "snap-valid" : ""}`} style={filled ? { ...grainStyle(r, c), ["--rot" as never]: `${((r * 7 + c * 13) % 11) - 5}deg` } : undefined} />;
           }))}
-          {bursts.map((b) => <div key={b.id} className="wbc-burst-cell" style={{ left: `${(b.c / SIZE) * 100}%`, top: `${(b.r / SIZE) * 100}%` }}><div className="star-burst">{b.stars.map((s, i) => <span key={i} className="star" style={s} />)}</div></div>)}
+          {clearBurst && <WoodClearBurst cells={clearBurst.cells} eventId={clearBurst.eventId} onExplode={playWoodCrash} />}
         </div>
 
         <div className="wbc-tray">
@@ -413,8 +551,82 @@ export default function WoodBlockGame({ onAllClear }: Props) {
           );
         })()}
 
+
+
+        {/* WBC_SETTINGS_IMAGE_PANEL_V1 */}
+        {settingsOpen && (
+          <div className="wbc-settings-overlay" onPointerDown={closeSettings}>
+            <section
+              className="wbc-settings-image-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-label={settingsText.title}
+              style={{ backgroundImage: `url(${settingsPanelEnglish})` }}
+              onPointerDown={(event) => event.stopPropagation()}
+            >
+              <button type="button" className="wbc-settings-image-hit wbc-settings-image-close" aria-label="Close settings" onClick={closeSettings} />
+
+              <button
+                type="button"
+                className={`wbc-settings-image-hit wbc-settings-image-sfx-toggle ${sfxEnabled ? "is-on" : "is-off"}`}
+                aria-label="Toggle sound effects"
+                aria-pressed={sfxEnabled}
+                onClick={() => setSfxEnabled((value) => !value)}
+              >
+                {!sfxEnabled && <span>OFF</span>}
+              </button>
+
+              <div className={`wbc-settings-image-slider-wrap wbc-settings-image-sfx-slider ${!sfxEnabled ? "is-disabled" : ""}`}>
+                <input aria-label="Sound effects volume" type="range" min="0" max="100" value={sfxVolume} disabled={!sfxEnabled} onChange={(event) => setSfxVolumePercent(Number(event.target.value))} />
+              </div>
+
+              <button
+                type="button"
+                className={`wbc-settings-image-hit wbc-settings-image-bgm-toggle ${bgmEnabled ? "is-on" : "is-off"}`}
+                aria-label="Toggle background music"
+                aria-pressed={bgmEnabled}
+                onClick={() => setBgmEnabled((value) => !value)}
+              >
+                {!bgmEnabled && <span>OFF</span>}
+              </button>
+
+              <div className={`wbc-settings-image-slider-wrap wbc-settings-image-bgm-slider ${!bgmEnabled ? "is-disabled" : ""}`}>
+                <input aria-label="Background music volume" type="range" min="0" max="100" value={bgmVolume} disabled={!bgmEnabled} onChange={(event) => setBgmVolume(Number(event.target.value))} />
+              </div>
+
+              {language === "ko" && <span className="wbc-settings-image-neutralize-en" aria-hidden="true" />}
+
+              <button type="button" className={`wbc-settings-image-hit wbc-settings-image-lang-en ${language === "en" ? "is-active" : ""}`} aria-label="English" aria-pressed={language === "en"} onClick={() => setLanguage("en")} />
+
+              <button
+                type="button"
+                className={`wbc-settings-image-hit wbc-settings-image-lang-ko ${language === "ko" ? "is-active" : ""}`}
+                aria-label="Korean"
+                aria-pressed={language === "ko"}
+                onClick={() => setLanguage("ko")}
+              >
+                {language === "ko" && <span>Korean</span>}
+              </button>
+
+              <button type="button" className="wbc-settings-image-hit wbc-settings-image-reset" aria-label="Reset game" onClick={() => setResetConfirmOpen(true)} />
+
+              {resetConfirmOpen && (
+                <div className="wbc-settings-image-confirm">
+                  <div className="wbc-settings-image-confirm-card">
+                    <strong>{settingsText.confirmTitle}</strong>
+                    <p>{settingsText.confirmBody}</p>
+                    <div>
+                      <button type="button" onClick={() => setResetConfirmOpen(false)}>{settingsText.cancel}</button>
+                      <button type="button" className="is-danger" onClick={resetEverythingExceptBest}>{settingsText.confirm}</button>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </section>
+          </div>
+        )}
+
         {gameOver && <div className="wbc-gameover"><div className="wbc-gameover-card"><h2>GAME OVER</h2><p>Score {score}</p><button onClick={reset}>Play Again</button></div></div>}
-        <button className="wbc-reset" onClick={reset}>Reset</button>
       </div>
       {shower.length > 0 && <div className="star-shower">{shower.map((s) => <span key={s.id} className="star" style={s.style} />)}</div>}
     </div>

@@ -1,0 +1,129 @@
+.wcb-final {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 45;
+}
+
+.wcb-final-block {
+  position: absolute;
+  width: 10%;
+  height: 10%;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  z-index: 46;
+}
+
+.wcb-final-block > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ===== SECTION A: APPROVED POP =====
+   900ms WAGGLE -> immediate POP.
+   No current-pose preservation.
+   No gravity / parabola / center compression / stars.
+*/
+.wcb-final-popping {
+  animation:
+    wbc-final-wood-pop
+    var(--pop-ms, 680ms)
+    cubic-bezier(.12, .78, .18, 1)
+    forwards;
+}
+
+@keyframes wbc-final-wood-pop {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+
+  20% {
+    transform:
+      translate(calc(var(--pop-x) * .26), calc(var(--pop-y) * .26))
+      rotate(calc(var(--pop-r) * .20));
+    opacity: 1;
+  }
+
+  62% {
+    transform:
+      translate(calc(var(--pop-x) * .76), calc(var(--pop-y) * .76))
+      rotate(calc(var(--pop-r) * .70));
+    opacity: 1;
+  }
+
+  100% {
+    transform:
+      translate(var(--pop-x), var(--pop-y))
+      rotate(var(--pop-r));
+    opacity: 0;
+  }
+}
+
+/* ===== SECTION B: GOLD / WOOD DUST ===== */
+.wcb-final-dust {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wcb-final-dust i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--dust-size, 1.4px);
+  height: var(--dust-size, 1.4px);
+  margin-left: calc(var(--dust-size, 1.4px) / -2);
+  margin-top: calc(var(--dust-size, 1.4px) / -2);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      rgba(255, 238, 164, .98) 0%,
+      rgba(232, 177, 77, .84) 45%,
+      rgba(186, 119, 34, .20) 72%,
+      transparent 100%
+    );
+  box-shadow: 0 0 3px rgba(247, 203, 112, .70);
+  opacity: 0;
+}
+
+.wcb-final-popping .wcb-final-dust i {
+  animation:
+    wbc-final-gold-dust
+    680ms
+    cubic-bezier(.18, .72, .22, 1)
+    var(--dust-lag, 40ms)
+    forwards;
+}
+
+@keyframes wbc-final-gold-dust {
+  0% {
+    transform: translate(0, 0) scale(.6);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: var(--dust-alpha, .65);
+  }
+
+  64% {
+    transform:
+      translate(calc(var(--dust-x) * .70), calc(var(--dust-y) * .70))
+      scale(1);
+    opacity: var(--dust-alpha, .65);
+  }
+
+  100% {
+    transform:
+      translate(calc(var(--dust-x) + var(--dust-drift)), var(--dust-y))
+      scale(.72);
+    opacity: 0;
+  }
+}

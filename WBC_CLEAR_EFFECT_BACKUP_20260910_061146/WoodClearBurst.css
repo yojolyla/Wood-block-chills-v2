@@ -1,0 +1,11 @@
+/* V32 LOCKED replacement. No legacy pop/fade/star animation is used here. */
+.wcb32{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:visible}
+.wcb32-block{position:absolute;width:10%;height:10%;transform-origin:center;will-change:transform,opacity;z-index:2}
+.wcb32-block>img{position:absolute;inset:1px;width:calc(100% - 2px);height:calc(100% - 2px);object-fit:fill;filter:drop-shadow(0 2px 2px rgba(65,32,8,.24));user-select:none;-webkit-user-drag:none}
+.wcb32-ring{position:absolute;left:50%;top:50%;width:45%;height:45%;border:2px solid rgba(220,174,82,.46);border-radius:50%;opacity:0;pointer-events:none}
+.wcb32-shard{position:absolute;left:50%;top:50%;width:12px;height:2px;border-radius:45%;background:linear-gradient(90deg,rgba(126,78,35,.72),rgba(205,153,78,.28),transparent);transform-origin:left center;opacity:0}
+.wcb32-dust{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,239,177,.96) 0 18%,rgba(224,181,93,.88) 38%,rgba(164,111,49,.42) 72%,transparent 100%);box-shadow:0 0 3px rgba(223,177,86,.28);opacity:0;will-change:transform,opacity;z-index:3}
+.wcb32-glint{box-shadow:0 0 5px rgba(244,210,139,.48)}
+/* Suppress ONLY the old visual layer while V32 is active. Game/clear logic remains untouched. */
+.wbc-board.wcb-active .cell-clearing{animation:none!important;opacity:0!important;filter:none!important;transform:none!important}
+.wbc-board.wcb-active .wbc-burst-cell{display:none!important}
