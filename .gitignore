@@ -22,3 +22,25 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Block Chill recovery files
+recovery_files/
+recovered_test_version/
+
+# Android / Capacitor generated files and private signing material
+.gradle/
+**/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+key.properties
+local.properties
+.env
+.env.*
+google-services.json
+
+# Capacitor-generated web copy
+**/android/app/src/main/assets/public/
+**/android/app/src/main/assets/capacitor.config.json
+.android-sdk/

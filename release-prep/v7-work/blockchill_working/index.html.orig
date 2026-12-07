@@ -1,0 +1,1350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+
+
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>wood-block-chills-v2</title>
+    <script type="module" crossorigin src="/assets/wbc-shop-footer-ads-v19-20261124_125304_771952.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/wbc-settings-clean-20261124_084602_252130.css">
+  
+
+
+
+<!-- WBC SETTINGS NEW PLATE START -->
+<style>
+
+/*
+========================================================
+ SETTINGS NEW PLATE MODE
+
+ - 기존 Settings 배경 이미지 → 새 Settingplate로 교체
+ - 기존 버튼/토글/range의 시각 요소는 숨김
+ - 기능/클릭 영역/React state는 유지
+ - 다음 단계에서 버튼을 하나씩 새 UI로 장착
+========================================================
+*/
+
+.wbc-settings-image-panel .wbc-settings-image-hit {
+    opacity:0 !important;
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+    color:transparent !important;
+    text-shadow:none !important;
+}
+
+.wbc-settings-image-panel .wbc-settings-image-hit * {
+    opacity:0 !important;
+}
+
+.wbc-settings-image-panel .wbc-settings-image-slider-wrap {
+    background:transparent !important;
+    border:0 !important;
+    box-shadow:none !important;
+}
+
+.wbc-settings-image-panel .wbc-settings-image-slider-wrap::before,
+.wbc-settings-image-panel .wbc-settings-image-slider-wrap::after {
+    display:none !important;
+    content:none !important;
+}
+
+.wbc-settings-image-panel .wbc-settings-image-slider-wrap input {
+    opacity:0 !important;
+    background:transparent !important;
+}
+
+.wbc-settings-image-panel .wbc-settings-image-neutralize-en {
+    opacity:0 !important;
+    background:transparent !important;
+}
+
+</style>
+<!-- WBC SETTINGS NEW PLATE END -->
+
+
+<!-- WBC_EXACT_CANVAS_LANG_V1_START -->
+<style id="wbc-exact-canvas-lang-v1">
+.wbc-settings-image-panel{isolation:isolate!important}
+.wbc-settings-image-panel > img.wbc-settings-lang-overlay{
+ position:absolute!important;inset:0!important;
+ display:block!important;visibility:visible!important;opacity:1!important;
+ margin:0!important;padding:0!important;border:0!important;
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ object-fit:fill!important;object-position:center center!important;
+ transform:none!important;filter:none!important;clip-path:none!important;
+ pointer-events:none!important;z-index:3!important;
+}
+.wbc-settings-image-panel .wbc-settings-image-hit,
+.wbc-settings-image-panel .wbc-settings-image-slider-wrap{z-index:4!important}
+.wbc-settings-image-panel .wbc-settings-image-neutralize-en{display:none!important}
+.wbc-settings-image-panel .wbc-settings-image-lang-ko.is-active{background:transparent!important;box-shadow:none!important}
+.wbc-settings-image-panel .wbc-settings-image-lang-ko.is-active span{display:none!important}
+</style>
+<!-- WBC_EXACT_CANVAS_LANG_V1_END -->
+<script id="wbc-language-single-v8-init">
+try{if(localStorage.getItem('wbc-language-single-v8-ready')!=='1'){localStorage.setItem('wbc-language','en');localStorage.setItem('wbc-language-single-v8-ready','1');}}catch(e){}
+</script>
+
+
+
+
+<!-- WBC_GAME_NO_ADS_SHOP_FOOTER_V19 -->
+<style id="wbc-v19-shop-footer-keys">
+/* Shop footer: labels and icons are painted on the original artwork. */
+.key-shop-wrap .wbc-v19-shop-link{
+  position:absolute!important;top:91.7%!important;height:7.1%!important;
+  padding:0!important;margin:0!important;border:0!important;
+  background:transparent!important;z-index:30!important;cursor:pointer!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.key-shop-wrap .wbc-v19-shop-library{left:2.5%!important;width:18.7%!important}
+.key-shop-wrap .wbc-v19-shop-gallery{left:21.4%!important;width:19.0%!important}
+.key-shop-wrap .wbc-v19-shop-journal{left:40.6%!important;width:19.0%!important}
+.key-shop-wrap .wbc-v19-shop-settings{left:59.7%!important;width:19.0%!important}
+.key-shop-wrap .wbc-v19-shop-link:focus-visible{outline:2px solid #f9d391!important;outline-offset:-2px!important}
+/* Reduce only the displayed currency digits by about half, shift right and up. */
+.key-shop-wrap .key-shop-count-blossom{font-size:clamp(8px,1.5vw,15px)!important;left:60%!important;top:2.15%!important}
+.key-shop-wrap .key-shop-count-luna{font-size:clamp(8px,1.5vw,15px)!important;left:72%!important;top:2.15%!important}
+.key-shop-wrap .key-shop-count-fragments{font-size:clamp(8px,1.5vw,15px)!important;left:84%!important;top:2.15%!important}
+.story-library-image-wrap .story-library-wallet-count{font-size:clamp(9px,1.5vw,16px)!important;left:86.35%!important;top:1.65%!important}
+/* Keep Coming Soon notice visible ABOVE the footer icons. */
+.key-shop-wrap .key-shop-dev-note{bottom:9.5%!important;z-index:40!important;max-width:68%!important;text-align:center!important}
+</style>
+
+<!-- WBC_LIBRARY_SHOP_CONTEXT_SETTINGS_V20 -->
+<style id="wbc-v20-context-style">
+/* WBC_LIBRARY_SHOP_CONTEXT_SETTINGS_V20 */
+/* A page-local settings dialog on top of the currently visible shop/library/Hall,
+   with the SAME existing settings artwork, click zones and volume styling. */
+#wbc-context-settings-v20.wbc-settings-overlay{
+  position:fixed!important;inset:0!important;z-index:1000000!important;
+  display:grid!important;place-items:center!important;
+  background:rgba(12,7,4,.72)!important;backdrop-filter:blur(5px)!important;
+}
+#wbc-context-settings-v20 .wbc-settings-image-panel{
+  position:relative!important;width:min(680px,90vw,69vh)!important;
+  max-height:92dvh!important;aspect-ratio:1086/1448!important;
+  background-position:center!important;background-repeat:no-repeat!important;
+  background-size:contain!important;
+}
+#wbc-context-settings-v20 .wbc-settings-image-hit:focus-visible,
+.wbc-v20-library-footer-button:focus-visible{
+  outline:2px solid #ffdf9e!important;outline-offset:0!important;
+}
+#wbc-context-settings-v20 .wbc-settings-image-confirm{z-index:10000!important;}
+/* Library footer is printed on the original image: preserve pixels, add only hitzones. */
+.story-library-image-wrap .wbc-v20-library-footer{position:absolute!important;
+  left:0!important;top:91.45%!important;width:100%!important;height:7.5%!important;
+  z-index:45!important;pointer-events:none!important;}
+.story-library-image-wrap .wbc-v20-library-footer-button{
+  position:absolute!important;top:0!important;height:100%!important;
+  background:transparent!important;border:0!important;cursor:pointer!important;
+  pointer-events:auto!important;-webkit-tap-highlight-color:transparent!important;}
+.story-library-image-wrap .wbc-v20-library-library{left:2%!important;width:18%!important;}
+.story-library-image-wrap .wbc-v20-library-gallery{left:21%!important;width:18%!important;}
+.story-library-image-wrap .wbc-v20-library-journal{left:40.5%!important;width:18%!important;}
+.story-library-image-wrap .wbc-v20-library-settings{left:60%!important;width:16.5%!important;}
+.story-library-image-wrap .wbc-v20-story-soon{
+ position:absolute!important;z-index:12!important;pointer-events:none!important;
+ left:32%!important;width:39%!important;height:2.65%!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ background:linear-gradient(90deg,rgba(31,22,19,.9),rgba(55,37,26,.95))!important;
+ color:#ecd4ad!important;font:700 clamp(10px,1.7vw,15px) Georgia,serif!important;
+ letter-spacing:.07em!important;border:1px solid rgba(202,162,109,.5)!important;
+ border-radius:100px!important;box-shadow:0 1px 5px #0009!important;
+}
+.story-library-image-wrap .wbc-v20-soon-samurai{top:57.8%!important;}
+.story-library-image-wrap .wbc-v20-soon-dream{top:83.1%!important;}
+#wbc-context-coming-v20{position:fixed!important;inset:0!important;
+ z-index:1100000!important;background:#100a07a8!important;
+ display:grid!important;place-items:center!important;}
+#wbc-context-coming-v20 .wbc-context-coming-card{
+ width:min(330px,80vw);background:linear-gradient(#ecd3aa,#cfad7a);
+ border:2px solid #8a5b32;border-radius:18px;box-shadow:0 15px 40px #000a;
+ color:#503018;text-align:center;font-family:Georgia,serif;padding:28px 16px;
+}
+#wbc-context-coming-v20 strong{font-size:18px;display:block;margin-bottom:22px;}
+#wbc-context-coming-v20 button{cursor:pointer;border:1px solid #8d5e36;border-radius:18px;
+ padding:7px 32px;color:#58381d;background:#f4dfb4;}
+
+
+/* WBC_LIBRARY_ONLY_V23 */
+.story-library-image-wrap .wbc-v23-small-coming{
+ position:absolute!important;left:50%!important;bottom:9.7%!important;
+ transform:translateX(-50%)!important;z-index:60!important;
+ pointer-events:none!important;white-space:nowrap!important;
+ font:600 12px Georgia,serif!important;
+ color:#f3d6a2!important;background:#24150edb!important;
+ border:1px solid #9b7347!important;border-radius:8px!important;
+ padding:6px 14px!important;box-shadow:0 2px 9px #0008!important;
+}
+</style>
+
+<style id="wbc-hide-story-soon-v21">
+.story-library-image-wrap .wbc-v20-story-soon {
+    display: none !important;
+}
+</style>
+
+<style id="wbc-context-match-game-size-v22">
+#wbc-context-settings-v20 > .wbc-settings-image-panel {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 680px !important;
+  height: 906.6667px !important;
+  max-width: none !important;
+  max-height: none !important;
+  aspect-ratio: 1086 / 1448 !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%)
+    scale(var(--wbc-game-settings-scale-v22, .55)) !important;
+  transform-origin: center center !important;
+}
+</style>
+<script>
+(() => {
+  const update = () => {
+    const w = document.documentElement.clientWidth || window.innerWidth;
+    const h = document.documentElement.clientHeight || window.innerHeight;
+    document.documentElement.style.setProperty(
+      '--wbc-game-settings-scale-v22',
+      String(Math.min(w / 1024, h / 1536))
+    );
+  };
+  update();
+  window.addEventListener('resize', update);
+  window.addEventListener('orientationchange', update);
+})();
+</script>
+
+<style>.login-screen .login-video:not(.login-video-playing){visibility:hidden}</style>
+</head>
+  <body>
+    <div id="root"></div>
+  
+
+
+
+
+
+
+
+<!-- WBC ENDING2 FADE ONLY START -->
+
+<style>
+
+/* ENDING II 본문 최종 위치 */
+.wbc-ending2-fade-body .story-intro-line{
+  position:relative !important;
+  top:500px !important;
+
+  /* 위/아래로 움직이는 애니메이션 완전 제거 */
+  transform:none !important;
+
+  /* opacity만 부드럽게 */
+  transition:
+    opacity 0.9s ease !important;
+
+  opacity:0 !important;
+}
+
+/* 원래 한 줄씩 나타나는 타이밍은 그대로 사용 */
+.wbc-ending2-fade-body .story-intro-line.story-line-visible{
+  opacity:1 !important;
+  transform:none !important;
+}
+
+/* 마지막에 남은 줄까지 모두 표시되는 상태 대응 */
+.wbc-ending2-fade-body .story-intro-line:not(.story-line-visible){
+  transform:none !important;
+}
+
+</style>
+
+<script>
+(function(){
+
+  const FIRST_LINE = "She chose not to pass the hatred on.";
+
+  function clean(s){
+    return (s || "")
+      .replace(/\u00a0/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function markEnding2(){
+
+    const lines =
+      Array.from(document.querySelectorAll(".story-intro-line"));
+
+    const first = lines.find(
+      el => clean(el.textContent) === FIRST_LINE
+    );
+
+    if (!first) return;
+
+    const textBox = first.closest(".story-intro-text");
+    if (!textBox) return;
+
+    textBox.classList.add("wbc-ending2-fade-body");
+  }
+
+  markEnding2();
+
+  const observer = new MutationObserver(markEnding2);
+
+  observer.observe(document.body, {
+    childList:true,
+    subtree:true
+  });
+
+})();
+</script>
+
+<!-- WBC ENDING2 FADE ONLY END -->
+
+
+<!-- WBC ENDING3 EXACT BODY START -->
+
+<style>
+
+/* ENDING III 본문 최종 위치 */
+.wbc-ending3-body .story-intro-line{
+  position:relative !important;
+  top:500px !important;
+
+  /* 이동 애니메이션 제거 */
+  transform:none !important;
+  animation:none !important;
+
+  /* 제자리에서 fade만 */
+  transition:opacity 0.9s ease !important;
+  opacity:0 !important;
+}
+
+/* 원래 한 줄씩 등장하는 타이밍 사용 */
+.wbc-ending3-body .story-intro-line.story-line-visible{
+  opacity:1 !important;
+  transform:none !important;
+  animation:none !important;
+}
+
+</style>
+
+<script>
+(function(){
+
+  const FIRST =
+    "She chose neither vengeance nor forgiveness.";
+
+  function clean(s){
+    return (s || "")
+      .replace(/\u00a0/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function applyEnding3(){
+
+    const all =
+      Array.from(document.querySelectorAll(".story-intro-line"));
+
+    const first = all.find(
+      el => clean(el.textContent) === FIRST
+    );
+
+    if (!first) return;
+
+    const box = first.closest(".story-intro-text");
+    if (!box) return;
+
+    box.classList.add("wbc-ending3-body");
+  }
+
+  applyEnding3();
+
+  const observer = new MutationObserver(applyEnding3);
+
+  observer.observe(document.body, {
+    childList:true,
+    subtree:true
+  });
+
+})();
+</script>
+
+<!-- WBC ENDING3 EXACT BODY END -->
+
+
+<!-- WBC HALL SAFE BUTTON START -->
+
+<style>
+#wbc-hall-btn{
+  position:fixed;
+  z-index:5000;
+
+  padding:0;
+  margin:0;
+
+  border:0;
+  background:transparent;
+
+  font-family:Arial,Helvetica,sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+
+  color:#f5e4c6;
+  text-shadow:0 2px 4px rgba(0,0,0,.48);
+
+  white-space:nowrap;
+  cursor:pointer;
+
+  /* 왼쪽 기준점 고정. X축 중앙이동 없음 */
+  transform:translateY(-50%);
+}
+
+#wbc-hall-btn[hidden]{
+  display:none !important;
+}
+</style>
+
+<script>
+(function(){
+
+  let btn = document.getElementById("wbc-hall-btn");
+
+  if(!btn){
+    btn = document.createElement("button");
+    btn.id = "wbc-hall-btn";
+    btn.type = "button";
+
+    /* 트로피와 글자 사이 기존 한 칸 그대로 */
+    btn.textContent = "🏆 HALL OF LEGENDS";
+
+    btn.addEventListener("click", function(){
+      window.dispatchEvent(
+        new CustomEvent("wbc-open-hall-of-legends")
+      );
+
+      
+    });
+
+    document.body.appendChild(btn);
+  }
+
+  function visible(el){
+    if(!el) return false;
+
+    const s = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+
+    return s.display !== "none" &&
+           s.visibility !== "hidden" &&
+           r.width > 0 &&
+           r.height > 0;
+  }
+
+  function updateHall(){
+
+    const header = document.querySelector(".wbc-final-header");
+    const brand  = document.querySelector(".wbc-brand-title");
+    const thumb  = document.querySelector(".wbc-story-thumb-frame");
+    const best   = document.querySelector(".wbc-header-best");
+    const score  = document.querySelector(".wbc-header-score");
+
+    if(
+      !visible(header) ||
+      !visible(brand) ||
+      !visible(thumb) ||
+      !visible(best) ||
+      !visible(score)
+    ){
+      btn.hidden = true;
+      return;
+    }
+
+    const story = Array.from(
+      document.querySelectorAll(
+        ".story-intro,.story-intro-viewport"
+      )
+    ).some(visible);
+
+    if(story){
+      btn.hidden = true;
+      return;
+    }
+
+    const br = brand.getBoundingClientRect();
+    const tr = thumb.getBoundingClientRect();
+
+    /*
+      트로피의 시작점 = 썸네일 오른쪽 끝 + 실제 화면 10px
+    */
+    btn.style.left = (tr.right + 10) + "px";
+
+    /* 세로 위치는 지금과 동일: WOOD BLOCK 높이 */
+    btn.style.top =
+      (br.top + br.height / 2) + "px";
+
+    btn.hidden = false;
+  }
+
+  let tries = 0;
+
+  function boot(){
+    updateHall();
+    tries++;
+
+    if(tries < 30){
+      requestAnimationFrame(boot);
+    }
+  }
+
+  boot();
+
+  window.addEventListener("resize", updateHall);
+
+  const observer = new MutationObserver(updateHall);
+
+  observer.observe(document.body,{
+    childList:true,
+    subtree:true
+  });
+
+})();
+</script>
+
+<!-- WBC HALL SAFE BUTTON END -->
+
+
+
+
+
+<!-- WBC HALL SCORE ALIGN START -->
+
+<style>
+#wbc-hall-btn{
+  font-size:14px !important;
+}
+
+#wbc-hall-btn .wbc-hall-trophy{
+  font-size:14px !important;
+  line-height:1 !important;
+}
+</style>
+
+<script>
+(function(){
+
+  function alignHallScore(){
+
+    const hall  = document.getElementById("wbc-hall-btn");
+    const best  = document.querySelector(".wbc-header-best");
+    const score = document.querySelector(".wbc-header-score");
+    const stage = document.querySelector(".wbc-stage");
+
+    if(!hall || !best || !score || !stage) return false;
+
+    if(!hall.querySelector(".wbc-hall-trophy")){
+      hall.innerHTML =
+        '<span class="wbc-hall-trophy">🏆</span> ' +
+        '<span>HALL OF LEGENDS</span>';
+    }
+
+    const hr = hall.getBoundingClientRect();
+    const br = best.getBoundingClientRect();
+    const sr = stage.getBoundingClientRect();
+
+    if(hr.width === 0 || br.width === 0 || sr.width === 0){
+      return false;
+    }
+
+    const scale = sr.width / 1024;
+
+    /* 숫자의 오른쪽 끝을 LEGENDS 끝과 맞춤 */
+    const desiredWidth = (hr.right - br.left) / scale;
+
+    if(desiredWidth > 100){
+      best.style.setProperty("width", desiredWidth + "px", "important");
+      score.style.setProperty("width", desiredWidth + "px", "important");
+    }
+
+    const bestValue = best.querySelector("strong");
+    const scoreValue = score.querySelector("strong");
+
+    [bestValue, scoreValue].forEach(function(el){
+      if(!el) return;
+      el.style.setProperty("text-align", "right", "important");
+      el.style.setProperty("justify-self", "end", "important");
+    });
+
+    return true;
+  }
+
+  let tries = 0;
+
+  function boot(){
+    if(alignHallScore()) return;
+
+    tries++;
+    if(tries < 60){
+      requestAnimationFrame(boot);
+    }
+  }
+
+  boot();
+  window.addEventListener("resize", alignHallScore);
+
+})();
+</script>
+
+<!-- WBC HALL SCORE ALIGN END -->
+
+
+
+
+
+<!-- WBC HALL OF LEGENDS PAGE START -->
+
+<!--
+========================================================
+ HALL OF LEGENDS PAGE
+
+ 나중에 수정할 때 검색:
+ WBC HALL OF LEGENDS PAGE START
+
+ 실제 랭킹 데이터 영역 검색:
+ WBC HALL RANKING LAYER START
+========================================================
+-->
+
+<style>
+
+#wbc-hall-page {
+  position:fixed;
+  inset:0;
+  z-index:20000;
+
+  display:none;
+  align-items:center;
+  justify-content:center;
+
+  background:#100b07;
+}
+
+#wbc-hall-page.wbc-hall-open {
+  display:flex;
+}
+
+#wbc-hall-image-wrap {
+  position:relative;
+
+  height:100vh;
+  max-height:100vh;
+
+  aspect-ratio:2 / 3;
+
+  max-width:100vw;
+
+  overflow:hidden;
+}
+
+#wbc-hall-image {
+  width:100%;
+  height:100%;
+
+  display:block;
+
+  object-fit:fill;
+
+  user-select:none;
+  -webkit-user-drag:none;
+}
+
+
+#wbc-hall-back {
+  position:absolute;
+  z-index:30;
+  top:0;
+  left:2%;
+  width:12%;
+  height:7.5%;
+  min-width:36px;
+  min-height:36px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  cursor:pointer;
+}
+
+#wbc-hall-back:focus-visible {
+  outline:2px solid #ffe2a0;
+  outline-offset:-3px;
+}
+
+/*
+========================================================
+ WBC HALL RANKING LAYER START
+
+ 지금은 완전히 비어 있음.
+
+ 나중에 Google Play Games에서 실제 데이터를 받아서
+ 이 이미지 위에 다음 데이터만 올릴 예정:
+
+ - 프로필 사진
+ - 닉네임
+ - BEST 점수
+ - 순위
+
+ 디자인 프레임은 이미지 자체를 그대로 사용.
+========================================================
+*/
+
+#wbc-hall-ranking-layer {
+  position:absolute;
+  inset:18.5% 5.9% 24.7%;
+  z-index:10;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+  scrollbar-color:#d5a364 transparent;
+  touch-action:pan-y;
+  container-type:inline-size;
+}
+.wbc-rank-row {
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:12% 12% minmax(0,1fr) minmax(20%,max-content);
+  align-items:center;
+  gap:2%;
+  min-height:10cqw;
+  margin:0 0 .7cqw;
+  padding:1cqw 2cqw;
+  border:1px solid #795537;
+  border-radius:7px;
+  background:#20150f;
+  color:#ffe6ba;
+  font:700 clamp(11px,3cqw,22px)/1.15 Georgia,serif;
+}
+.wbc-rank-row[data-medal] {min-height:15cqw;border-color:var(--trim);background:linear-gradient(110deg,#21150f,var(--tint),#21150f);}
+.wbc-rank-row[data-medal="1"] {--trim:#e9b65e;--tint:#684222;}
+.wbc-rank-row[data-medal="2"] {--trim:#c4c4d4;--tint:#3c4055;}
+.wbc-rank-row[data-medal="3"] {--trim:#cd8857;--tint:#623120;}
+.wbc-rank-position {text-align:center;}
+.wbc-rank-row[data-medal] .wbc-rank-position {font-size:1.5em;color:var(--trim);}
+.wbc-rank-avatar {
+  box-sizing:border-box;
+  width:85%;
+  aspect-ratio:1;
+  border:1px solid #a27646;
+  border-radius:50%;
+  background:#352418;
+  display:grid;
+  place-items:center;
+  object-fit:cover;
+}
+.wbc-rank-name {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wbc-rank-score {text-align:right;font-variant-numeric:tabular-nums;}
+.wbc-rank-empty {color:#e1c69c;text-align:center;margin:8cqw 0;font:600 clamp(13px,4cqw,22px) Georgia,serif;}
+#wbc-hall-player-avatar {
+  position:absolute;
+  z-index:26;
+  left:25.4%;
+  top:79.55%;
+  width:9.1%;
+  height:5.8%;
+  border-radius:50%;
+  object-fit:cover;
+}
+#wbc-hall-player-name, #wbc-hall-player-rank {
+  position:absolute;
+  z-index:26;
+  color:#ffe5aa;
+  text-shadow:0 2px 4px #000;
+  font:700 clamp(12px,2vh,20px)/1.15 Georgia,serif;
+}
+#wbc-hall-player-name {left:36%;right:33%;top:82%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#wbc-hall-player-rank {left:9%;top:84%;}
+
+/* WBC HALL RANKING LAYER END */
+
+</style>
+
+
+<div
+  id="wbc-hall-page"
+  aria-hidden="true"
+>
+
+  <div id="wbc-hall-image-wrap">
+
+    <img
+      id="wbc-hall-image"
+      src="./assets/hall_of_legends_scroll.png"
+      alt="Hall of Legends"
+    >
+
+    <button
+      id="wbc-hall-back"
+      type="button"
+      aria-label="Back"
+    ></button>
+
+
+    <!-- WBC HALL RANKING LAYER START -->
+
+    <div id="wbc-hall-ranking-layer" tabindex="0" aria-label="Top 100 leaderboard"></div>
+    <img id="wbc-hall-player-avatar" alt="" hidden>
+    <span id="wbc-hall-player-name"></span>
+    <span id="wbc-hall-player-rank"></span>
+
+    <!-- WBC HALL RANKING LAYER END -->
+
+  </div>
+
+</div>
+
+
+<script>
+(function() {
+
+  const page =
+    document.getElementById("wbc-hall-page");
+
+  const back =
+    document.getElementById("wbc-hall-back");
+
+  const hallButton =
+    document.getElementById("wbc-hall-btn");
+
+
+  function openHall() {
+
+    if (!page) return;
+
+    page.classList.add("wbc-hall-open");
+
+    page.setAttribute(
+      "aria-hidden",
+      "false"
+    );
+
+    if (hallButton) {
+      hallButton.style.visibility = "hidden";
+    }
+  }
+
+
+  function closeHall() {
+
+    if (!page) return;
+
+    page.classList.remove("wbc-hall-open");
+
+    page.setAttribute(
+      "aria-hidden",
+      "true"
+    );
+
+    if (hallButton) {
+      hallButton.style.visibility = "";
+    }
+  }
+
+
+  window.addEventListener(
+    "wbc-open-hall-of-legends",
+    openHall
+  );
+
+
+  back.addEventListener(
+    "click",
+    closeHall
+  );
+
+
+  window.addEventListener(
+    "keydown",
+    function(e) {
+
+      if (
+        e.key === "Escape" &&
+        page.classList.contains("wbc-hall-open")
+      ) {
+        closeHall();
+      }
+
+    }
+  );
+
+})();
+</script>
+
+
+<!-- WBC_COMING_SOON_LEGEND_V18: Hall links, local best, Coming Soon badges, hover fix -->
+<style id="wbc-v18-safe-ui">
+#wbc-hall-image-wrap .wbc-v18-footer-button{
+  position:absolute;z-index:30;top:90.4%;height:7.5%;border:0;
+  padding:0;margin:0;background:transparent;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#wbc-hall-image-wrap .wbc-v18-footer-game{left:3.5%;width:17%;}
+#wbc-hall-image-wrap .wbc-v18-footer-library{left:21%;width:19%;}
+#wbc-hall-image-wrap .wbc-v18-footer-settings{left:62%;width:19%;}
+#wbc-hall-image-wrap .wbc-v18-footer-button:focus-visible{outline:2px solid #ffe2a0;outline-offset:-3px;}
+#wbc-hall-image-wrap #wbc-v18-local-best {
+  position:absolute;
+  z-index:26;
+  left:68%;
+  right:8%;
+  top:83.5%;
+  text-align:right;
+  color:#ffe5aa;
+  text-shadow:0 2px 5px #000;
+  font:700 clamp(14px,3vh,28px)/1.1 Georgia,serif;
+  pointer-events:none;
+  white-space:nowrap;
+}
+
+.wbc-header-best em {
+  top:50% !important;
+  right:auto !important;
+  left:62px;
+  transform:translateY(-50%);
+}
+
+.key-shop-buy-blossom,.key-shop-buy-luna,.key-shop-buy-fragments{
+  cursor:default!important;position:absolute;
+}
+.key-shop-buy-blossom::after,.key-shop-buy-luna::after,.key-shop-buy-fragments::after{
+  content:"COMING SOON";position:absolute;inset:17% 10%;display:flex;
+  align-items:center;justify-content:center;
+  font:700 clamp(10px,2vw,17px)/1 Georgia,serif;letter-spacing:.025em;
+  color:#ffe8c2;background:rgba(40,24,16,.93);border:1px solid rgba(229,185,122,.8);
+  border-radius:999px;pointer-events:none;text-shadow:0 1px 2px #000;
+}
+.wbc-game-key-shop:hover,.wbc-game-key-shop:focus-visible,
+.wbc-game-remove-ads:hover,.wbc-game-remove-ads:focus-visible{
+  color:#f2e0bf!important;-webkit-text-fill-color:#f2e0bf!important;
+  opacity:1!important;visibility:visible!important;
+  background:linear-gradient(#31221bdb,#1a120fe0)!important;
+  filter:none!important;box-shadow:0 3px 8px #0006!important;
+}
+.wbc-game-key-shop:hover *, .wbc-game-remove-ads:hover *,
+.wbc-game-key-shop:focus-visible *, .wbc-game-remove-ads:focus-visible *{
+  opacity:1!important;visibility:visible!important;
+  color:#f2e0bf!important;-webkit-text-fill-color:#f2e0bf!important;
+}
+</style>
+<script id="wbc-v18-hall-footer-script">
+(function(){
+  'use strict';
+  function init(){
+    const wrap=document.getElementById('wbc-hall-image-wrap');
+    if(!wrap||document.getElementById('wbc-v18-local-best'))return;
+    const local=document.createElement('div');
+    local.id='wbc-v18-local-best';local.setAttribute('aria-label','Best score on this device');
+    wrap.appendChild(local);
+    function sync(){
+      const saved=Number(localStorage.getItem('wood-best')||0);
+      local.textContent=Number.isFinite(saved)?Math.max(0,Math.floor(saved)).toLocaleString():'0';
+    }
+    function add(cls,label,dest){
+      const btn=document.createElement('button');
+      btn.type='button';btn.className='wbc-v18-footer-button '+cls;
+      btn.setAttribute('aria-label',label);
+      btn.title=label;
+      btn.addEventListener('click',function(){
+        const page=document.getElementById('wbc-hall-page');
+        page?.classList.remove('wbc-hall-open');
+        page?.setAttribute('aria-hidden','true');
+        const hallBtn=document.getElementById('wbc-hall-btn');
+        if(hallBtn)hallBtn.style.visibility='';
+        window.dispatchEvent(new CustomEvent('wbc-legend-navigate-v18',{detail:{destination:dest}}));
+      });
+      wrap.appendChild(btn);
+    }
+    add('wbc-v18-footer-game','Go to game','game');
+    add('wbc-v18-footer-library','Open story library','library');
+    add('wbc-v18-footer-settings','Open settings','settings');
+    document.getElementById('wbc-hall-btn')?.addEventListener('click',()=>window.setTimeout(sync,0));
+    window.addEventListener('wbc-open-hall-of-legends',sync);
+    window.addEventListener('storage',sync);
+    sync();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
+<!-- WBC HALL OF LEGENDS PAGE END -->
+
+
+<!-- WBC SETTINGS EXACT ONOFF START -->
+<style>
+
+/* Same-canvas OFF overlays only. No CSS-made visible buttons. */
+
+.wbc-settings-image-panel .wbc-settings-image-sfx-toggle,
+.wbc-settings-image-panel .wbc-settings-image-bgm-toggle{
+    pointer-events:none !important;
+    opacity:0 !important;
+}
+
+.wbc-settings-state-overlay{
+    position:absolute !important;
+    inset:0 !important;
+    width:100% !important;
+    height:100% !important;
+    object-fit:contain !important;
+    object-position:center !important;
+    pointer-events:none !important;
+    z-index:20 !important;
+    display:none;
+}
+
+.wbc-settings-state-overlay.is-visible{
+    display:block !important;
+}
+
+</style>
+
+<script>
+(function(){
+
+    const PLATE_W = 1061;
+    const PLATE_H = 1348;
+
+    const SFX = {x1:132, y1:320, x2:368, y2:406};
+    const BGM = {x1:132, y1:544, x2:368, y2:630};
+
+    function pointIn(r,x,y){
+        return x>=r.x1 && x<=r.x2 && y>=r.y1 && y<=r.y2;
+    }
+
+    function pointerToPlate(panel, clientX, clientY){
+        const r = panel.getBoundingClientRect();
+
+        const panelRatio = r.width / r.height;
+        const imageRatio = PLATE_W / PLATE_H;
+
+        let drawW, drawH, offsetX, offsetY;
+
+        if(panelRatio > imageRatio){
+            drawH = r.height;
+            drawW = drawH * imageRatio;
+            offsetX = (r.width - drawW) / 2;
+            offsetY = 0;
+        }else{
+            drawW = r.width;
+            drawH = drawW / imageRatio;
+            offsetX = 0;
+            offsetY = (r.height - drawH) / 2;
+        }
+
+        return {
+            x:(clientX - r.left - offsetX) * PLATE_W / drawW,
+            y:(clientY - r.top  - offsetY) * PLATE_H / drawH
+        };
+    }
+
+    function bind(panel){
+        if(!panel || panel.dataset.wbcExactOnOff === "1") return;
+
+        const sfxBtn = panel.querySelector(".wbc-settings-image-sfx-toggle");
+        const bgmBtn = panel.querySelector(".wbc-settings-image-bgm-toggle");
+
+        if(!sfxBtn || !bgmBtn) return;
+
+        panel.dataset.wbcExactOnOff = "1";
+
+        const sfxLayer = document.createElement("img");
+        sfxLayer.className = "wbc-settings-state-overlay";
+        sfxLayer.src = "/assets/Settingplate_sfx_off_overlay.png";
+        sfxLayer.alt = "";
+        sfxLayer.draggable = false;
+
+        const bgmLayer = document.createElement("img");
+        bgmLayer.className = "wbc-settings-state-overlay";
+        bgmLayer.src = "/assets/Settingplate_bgm_off_overlay.png";
+        bgmLayer.alt = "";
+        bgmLayer.draggable = false;
+
+        panel.appendChild(sfxLayer);
+        panel.appendChild(bgmLayer);
+
+        function isOff(btn){
+            return btn.classList.contains("is-off") ||
+                   btn.getAttribute("aria-pressed") === "false";
+        }
+
+        function render(){
+            sfxLayer.classList.toggle("is-visible", isOff(sfxBtn));
+            bgmLayer.classList.toggle("is-visible", isOff(bgmBtn));
+        }
+
+        panel.addEventListener("pointerup", function(e){
+            if (panel.querySelector(".wbc-settings-image-confirm")) return;
+            const p = pointerToPlate(panel, e.clientX, e.clientY);
+
+            if(pointIn(SFX,p.x,p.y)){
+                e.preventDefault();
+                e.stopPropagation();
+                sfxBtn.click();
+                requestAnimationFrame(render);
+                return;
+            }
+
+            if(pointIn(BGM,p.x,p.y)){
+                e.preventDefault();
+                e.stopPropagation();
+                bgmBtn.click();
+                requestAnimationFrame(render);
+            }
+        }, true);
+
+        const observer = new MutationObserver(render);
+
+        observer.observe(sfxBtn,{
+            attributes:true,
+            attributeFilter:["class","aria-pressed"]
+        });
+
+        observer.observe(bgmBtn,{
+            attributes:true,
+            attributeFilter:["class","aria-pressed"]
+        });
+
+        render();
+    }
+
+    function boot(){
+        bind(document.querySelector(".wbc-settings-image-panel"));
+    }
+
+    boot();
+
+    const rootObserver = new MutationObserver(boot);
+    rootObserver.observe(document.body,{
+        childList:true,
+        subtree:true
+    });
+
+})();
+</script>
+<!-- WBC SETTINGS EXACT ONOFF END -->
+
+<!-- WBC_SAFE_BUTTON_REPAIR_V1_START -->
+
+
+<!-- WBC_SAFE_BUTTON_REPAIR_V1_END -->
+
+
+
+
+
+
+
+
+
+
+<style id="wbc-language-single-v8-style">
+/* WBC_MEASURED_ALIGN_V10: measured against 2026-11-24 Settings screenshot. 6px right/10px up EN; 10px up KO. No overlays. */
+
+/* Language visuals: the two existing React buttons; no overlay img or extra hitbox. */
+.wbc-settings-image-panel > .wbc-settings-lang-overlay,
+.wbc-settings-image-panel > .wbc-repair-overlay,
+.wbc-settings-image-panel > .wbc-clean-language-layer,
+.wbc-settings-image-panel > .wbc-language-v6-layer,
+.wbc-settings-image-panel > img[src*="Settingplate_korean"],
+.wbc-settings-image-panel > img[src*="Settingplate_offenglish"],
+.wbc-settings-image-panel > .wbc-settings-language-overlays,
+.wbc-settings-image-panel .wbc-settings-image-neutralize-en {
+ display:none!important;
+}
+/* Remove all attempts to decorate the entire panel, even if old CSS survives. */
+.wbc-settings-image-panel:has(.wbc-settings-image-lang-ko.is-active)::before,
+.wbc-settings-image-panel:has(.wbc-settings-image-lang-ko.is-active)::after {
+ content:none!important;display:none!important;
+}
+/* Coordinates are relative to the actual SETTINGS PANEL, not the 2480x3508 PNG canvas. */
+.wbc-settings-image-panel .wbc-settings-image-hit.wbc-settings-image-lang-en,
+.wbc-settings-image-panel .wbc-settings-image-hit.wbc-settings-image-lang-ko {
+ position:absolute!important;
+ top:55.7%!important;
+ height:7.0%!important;
+ width:22.5%!important;
+ margin:0!important;padding:0!important;border:0!important;
+ opacity:1!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ border-radius:0!important;
+ background-repeat:no-repeat!important;
+ background-size:100% 100%!important;
+ background-position:center center!important;
+ cursor:pointer!important;
+ pointer-events:auto!important;
+ z-index:3!important;
+}
+.wbc-settings-image-panel .wbc-settings-image-hit.wbc-settings-image-lang-en {left:16.5%!important;}
+.wbc-settings-image-panel .wbc-settings-image-hit.wbc-settings-image-lang-ko {left:40.4%!important;}
+/* Original English-ON plate is unchanged until Korean is selected. */
+.wbc-settings-image-panel:has(.wbc-settings-image-lang-ko.is-active)
+ .wbc-settings-image-hit.wbc-settings-image-lang-en {
+ background-image:url('/assets/wbc_lang_en_off_fixed.png')!important;
+}
+.wbc-settings-image-panel .wbc-settings-image-hit.wbc-settings-image-lang-ko.is-active {
+ background-image:url('/assets/wbc_lang_ko_on_fixed.png')!important;
+}
+.wbc-settings-image-panel .wbc-settings-image-hit.wbc-settings-image-lang-ko span {display:none!important;}
+
+
+/* WBC_USER_ORIGINAL_ZH_V11B */ /* WBC_ZH_AND_KO_V11: one native Chinese button and Korean active alignment. */
+.wbc-settings-image-panel .wbc-settings-image-hit.wbc-settings-image-lang-ko.is-active {
+ left:38.5%!important; top:55.4%!important;
+ width:24.3%!important; height:7.6%!important;
+}
+.wbc-settings-image-panel .wbc-settings-image-hit.wbc-settings-image-lang-zh {
+ position:absolute!important; left:62.0%!important; top:55.7%!important;
+ width:22.5%!important; height:7.0%!important;
+ margin:0!important; padding:0!important; border:0!important;
+ opacity:1!important; background:transparent!important;
+ box-shadow:none!important; border-radius:0!important;
+ background-size:100% 100%!important; background-position:center!important;
+ background-repeat:no-repeat!important; pointer-events:auto!important;
+ cursor:pointer!important;z-index:3!important;
+}
+.wbc-settings-image-panel .wbc-settings-image-hit.wbc-settings-image-lang-zh.is-active {
+ background-image:url('/assets/wbc_lang_zh_on_user_v11b_20261124_100446_155734.png')!important;
+}
+.wbc-settings-image-panel:has(.wbc-settings-image-lang-zh.is-active)
+ .wbc-settings-image-hit.wbc-settings-image-lang-en {
+ background-image:url('/assets/wbc_lang_en_off_fixed.png')!important;
+}
+</style>
+<style id="wbc-volume-reset-v13-style">
+/* WBC_VOLUME_RESET_V13: verified reset stacking and native range flower thumb.
+   Preserves the V11/V12 language controls and the React volume/event handlers. */
+.wbc-settings-image-panel > img.wbc-settings-state-overlay {
+  z-index:4 !important;  /* Below the modal even when OFF layers have full-panel area */
+}
+.wbc-settings-image-panel > .wbc-settings-image-confirm {
+  z-index:100 !important;
+  isolation:isolate !important;
+  pointer-events:auto !important;
+}
+.wbc-settings-image-panel:has(> .wbc-settings-image-confirm) > .wbc-settings-image-hit,
+.wbc-settings-image-panel:has(> .wbc-settings-image-confirm) > .wbc-settings-image-slider-wrap,
+.wbc-settings-image-panel:has(> .wbc-settings-image-confirm) > .wbc-settings-state-overlay {
+  pointer-events:none !important;
+}
+/* Two original range inputs remain controlled by React, each with its own saved value. */
+.wbc-settings-image-panel > .wbc-settings-image-slider-wrap {
+  box-sizing:border-box !important;
+  position:absolute !important;
+  left:39.7% !important;
+  width:40.5% !important;
+  height:5.4% !important;
+  margin:0 !important;
+  padding:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  background:transparent !important;
+  border:0 !important;
+  border-radius:0 !important;
+  overflow:visible !important;
+  z-index:5 !important;
+}
+.wbc-settings-image-panel > .wbc-settings-image-sfx-slider { top:25.5% !important; }
+.wbc-settings-image-panel > .wbc-settings-image-bgm-slider { top:40.5% !important; }
+/* The background artwork contains a *fixed* flower. Disguise only that small area. */
+.wbc-settings-image-panel > .wbc-settings-image-slider-wrap::before {
+  display:block !important;
+  content:"" !important;
+  position:absolute !important;
+  z-index:0 !important;
+  left:55% !important;
+  top:50% !important;
+  transform:translate(-50%,-50%) !important;
+  width:35px !important;
+  height:34px !important;
+  border:0 !important;
+  border-radius:50% !important;
+  pointer-events:none !important;
+  background:radial-gradient(ellipse at center,#d9b58f 0%,#e0bc95 56%,transparent 75%) !important;
+}
+.wbc-settings-image-panel > .wbc-settings-image-slider-wrap input[type="range"] {
+  box-sizing:border-box !important;
+  display:block !important;
+  position:relative !important;
+  z-index:1 !important;
+  width:100% !important;
+  height:33px !important;
+  margin:0 !important;
+  padding:0 !important;
+  opacity:1 !important;
+  background:transparent !important;
+  border:0 !important;
+  box-shadow:none !important;
+  cursor:pointer !important;
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  touch-action:none;
+}
+.wbc-settings-image-panel > .wbc-settings-image-slider-wrap input[type="range"]::-webkit-slider-runnable-track {
+  height:5px !important;
+  border:1px solid #92512c !important;
+  border-radius:999px !important;
+  background:linear-gradient(#c58867,#955633) !important;
+  box-shadow:0 1px 1px #65452a50 !important;
+}
+.wbc-settings-image-panel > .wbc-settings-image-slider-wrap input[type="range"]::-moz-range-track {
+  height:5px !important;
+  border:1px solid #92512c !important;
+  border-radius:999px !important;
+  background:linear-gradient(#c58867,#955633) !important;
+}
+.wbc-settings-image-panel > .wbc-settings-image-slider-wrap input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance:none !important;
+  appearance:none !important;
+  width:29px !important;
+  height:29px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  margin-top:-13px !important;
+  background:transparent url('/assets/wbc-volume-flower-original-thumb-v13.png') center / contain no-repeat !important;
+}
+.wbc-settings-image-panel > .wbc-settings-image-slider-wrap input[type="range"]::-moz-range-thumb {
+  width:29px !important;
+  height:29px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent url('/assets/wbc-volume-flower-original-thumb-v13.png') center / contain no-repeat !important;
+}
+.wbc-settings-image-panel > .wbc-settings-image-slider-wrap.is-disabled {opacity:.5!important;}
+.wbc-settings-image-panel > .wbc-settings-image-slider-wrap input:disabled {cursor:default!important;}
+</style>
+
+
+<style id="wbc-volume-clean-v14">
+/* WBC_CLEAN_VOLUME_BACKGROUND_V14: background paper repaired; all other controls preserved */
+.wbc-settings-image-panel { background-image: url('/assets/wbc-panel-volume-clean-v14-20261124_111958_974588.png') !important; }
+/* V13's artificial beige circles are no longer needed: original fixed flowers are erased in the background */
+.wbc-settings-image-panel > .wbc-settings-image-slider-wrap::before {content:none !important; display:none !important;}
+</style>
+<script src="/assets/wbc-library-footer-v23-20261124_134502_124369.js" defer></script>
+<script src="./assets/hall-leaderboard.js" defer></script>
+<script src="./assets/hall-play-games.js" defer></script>
+</body>
+</html>
